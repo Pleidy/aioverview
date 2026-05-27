@@ -1,0 +1,56 @@
+.comparison-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 32rpx;
+  background: #fff;
+  border-top: 1rpx solid #eee;
+  box-shadow: 0 -4rpx 12rpx rgba(0, 0, 0, 0.06);
+  z-index: 100;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+  }
+
+  &__count {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  &__label {
+    font-size: 24rpx;
+    color: #999;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16rpx;
+  }
+
+  &__btn {
+    padding: 12rpx 32rpx;
+    border-radius: 40rpx;
+    font-size: 26rpx;
+
+    &--clear {
+      background: #f0f0f0;
+      color: #666;
+    }
+
+    &--compare {
+      background: #1a1a2e;
+      color: #fff;
+    }
+
+    &--disabled {
+      opacity: 0.5;
+    }
+  }
+}

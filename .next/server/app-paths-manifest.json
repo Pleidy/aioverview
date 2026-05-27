@@ -1,0 +1,21 @@
+{
+  "/api/categories/route": "app/api/categories/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/compare/route": "app/api/compare/route.js",
+  "/api/logs/[date]/route": "app/api/logs/[date]/route.js",
+  "/api/logs/route": "app/api/logs/route.js",
+  "/api/models/[id]/history/route": "app/api/models/[id]/history/route.js",
+  "/api/models/[id]/plans/route": "app/api/models/[id]/plans/route.js",
+  "/api/models/route": "app/api/models/route.js",
+  "/api/models/[id]/route": "app/api/models/[id]/route.js",
+  "/api/platforms/[id]/plans/route": "app/api/platforms/[id]/plans/route.js",
+  "/api/platforms/[id]/route": "app/api/platforms/[id]/route.js",
+  "/api/platforms/route": "app/api/platforms/route.js",
+  "/api/search/suggest/route": "app/api/search/suggest/route.js",
+  "/compare/page": "app/compare/page.js",
+  "/history/[modelId]/page": "app/history/[modelId]/page.js",
+  "/page": "app/page.js",
+  "/logs/page": "app/logs/page.js",
+  "/model/[id]/page": "app/model/[id]/page.js",
+  "/platform/[id]/page": "app/platform/[id]/page.js"
+}

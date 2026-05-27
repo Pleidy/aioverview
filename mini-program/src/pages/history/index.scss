@@ -1,0 +1,47 @@
+.container {
+  padding: 20rpx;
+}
+
+.loading {
+  display: block;
+  text-align: center;
+  padding: 80rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 24rpx;
+}
+
+.history-item {
+  margin-bottom: 16rpx;
+}
+
+.history-date {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 8rpx;
+}
+
+.history-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.history-label {
+  font-size: 26rpx;
+  color: #333;
+}
+
+.history-source {
+  font-size: 22rpx;
+  color: #999;
+}

@@ -1,0 +1,63 @@
+.model-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    font-size: 32rpx;
+    font-weight: 600;
+    color: #1a1a2e;
+  }
+
+  &__badge {
+    font-size: 22rpx;
+    color: #666;
+    background: #f0f0f0;
+    padding: 4rpx 12rpx;
+    border-radius: 8rpx;
+  }
+
+  &__platform {
+    font-size: 26rpx;
+    color: #999;
+  }
+
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 26rpx;
+  }
+
+  &__price {
+    color: #333;
+  }
+
+  &__score {
+    color: #666;
+  }
+
+  &__bar {
+    height: 12rpx;
+    background: #f0f0f0;
+    border-radius: 6rpx;
+    overflow: hidden;
+  }
+
+  &__bar-fill {
+    height: 100%;
+    background: #1a1a2e;
+    border-radius: 6rpx;
+    transition: width 0.3s;
+  }
+}

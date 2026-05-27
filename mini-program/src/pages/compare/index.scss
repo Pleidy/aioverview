@@ -1,0 +1,62 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+.loading {
+  display: block;
+  text-align: center;
+  padding: 80rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 24rpx;
+}
+
+.compare-table {
+  width: 100%;
+}
+
+.compare-grid {
+  display: flex;
+  flex-direction: column;
+  min-width: 600rpx;
+}
+
+.compare-row {
+  display: flex;
+  border-bottom: 1rpx solid #f0f0f0;
+
+  &:first-child {
+    background: #fafafa;
+  }
+}
+
+.compare-label {
+  width: 160rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.compare-cell {
+  flex: 1;
+  min-width: 200rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  color: #333;
+
+  &--header {
+    font-weight: 600;
+    color: #1a1a2e;
+    font-size: 28rpx;
+  }
+}

@@ -1,0 +1,58 @@
+.container {
+  padding: 20rpx;
+}
+
+.loading {
+  display: block;
+  text-align: center;
+  padding: 80rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.platform-name {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8rpx;
+}
+
+.platform-type {
+  display: inline-block;
+  font-size: 22rpx;
+  color: #666;
+  background: #f0f0f0;
+  padding: 4rpx 16rpx;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.platform-desc {
+  display: block;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 12rpx;
+}
+
+.platform-stats {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.section-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 20rpx 0 12rpx;
+}
+
+.empty-text {
+  display: block;
+  text-align: center;
+  color: #999;
+  font-size: 26rpx;
+  padding: 40rpx;
+}

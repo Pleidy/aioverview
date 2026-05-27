@@ -1,0 +1,53 @@
+.search-bar {
+  position: relative;
+  margin-bottom: 20rpx;
+
+  &__input {
+    width: 100%;
+    height: 80rpx;
+    background: #fff;
+    border-radius: 40rpx;
+    padding: 0 32rpx;
+    font-size: 28rpx;
+    box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  }
+
+  &__dropdown {
+    position: absolute;
+    top: 90rpx;
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: 16rpx;
+    box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+    z-index: 100;
+    max-height: 400rpx;
+    overflow-y: auto;
+  }
+
+  &__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20rpx 24rpx;
+    border-bottom: 1rpx solid #f0f0f0;
+
+    &:active {
+      background: #f5f5f5;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__item-name {
+    font-size: 28rpx;
+    color: #333;
+  }
+
+  &__item-type {
+    font-size: 22rpx;
+    color: #999;
+  }
+}

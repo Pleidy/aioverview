@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum PlatformType {
+  MODEL_VENDOR
+  TOOL_PLATFORM
+}
+
+enum ModelStatus {
+  ACTIVE
+  DEPRECATED
+}
+
+enum LogType {
+  NEW_ADDITION
+  PRICE_CHANGE
+  METRICS_UPDATE
+  DEPRECATION
+}
+
+enum LogEntityType {
+  MODEL
+  PLATFORM
+}
+
+model Platform {
+  id          String       @id @default(cuid())
+  type        PlatformType
+  name        String       @unique
+  website     String
+  description String?      @db.Text
+  logoUrl     String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  models            Model[]
+  subscriptionPlans SubscriptionPlan[]
+}
+
+model Category {
+  id        String @id @default(cuid())
+  slug      String @unique
+  name      String
+  icon      String?
+  sortOrder Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  models Model[]
+}
+
+model Model {
+  id                 String     @id @default(cuid())
+  platformId         String
+  categoryId         String
+  name               String
+  description        String?    @db.Text
+  performanceMetrics Json?      @db.Json
+  pricingInfo        Json?      @db.Json
+  minPrice           Decimal?   @db.Decimal(12, 8)
+  performanceScore   Decimal?   @db.Decimal(4, 2)
+  externalUrl        String?
+  releaseDate        DateTime?
+  status             ModelStatus @default(ACTIVE)
+  createdAt          DateTime   @default(now())
+  updatedAt          DateTime   @updatedAt
+
+  platform       Platform          @relation(fields: [platformId], references: [id])
+  category       Category          @relation(fields: [categoryId], references: [id])
+  plans          ModelPlanMapping[]
+  priceSnapshots PriceSnapshot[]
+
+  @@index([platformId])
+  @@index([categoryId])
+  @@index([status])
+  @@index([minPrice])
+  @@index([performanceScore])
+}
+
+model SubscriptionPlan {
+  id           String   @id @default(cuid())
+  platformId   String
+  name         String
+  priceMonthly Decimal? @db.Decimal(10, 2)
+  priceYearly  Decimal? @db.Decimal(10, 2)
+  features     Json?    @db.Json
+  externalUrl  String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  platform Platform          @relation(fields: [platformId], references: [id])
+  models   ModelPlanMapping[]
+
+  @@index([platformId])
+  @@unique([platformId, name])
+}
+
+model ModelPlanMapping {
+  modelId   String
+  planId    String
+  createdAt DateTime @default(now())
+
+  model Model            @relation(fields: [modelId], references: [id])
+  plan  SubscriptionPlan @relation(fields: [planId], references: [id])
+
+  @@id([modelId, planId])
+}
+
+model PriceSnapshot {
+  id              String   @id @default(cuid())
+  modelId         String
+  date            DateTime @db.Date
+  priceData       Json     @db.Json
+  performanceData Json?    @db.Json
+  availability    Boolean  @default(true)
+  source          String
+  createdAt       DateTime @default(now())
+
+  model Model @relation(fields: [modelId], references: [id])
+
+  @@index([modelId, date])
+}
+
+model DailyLog {
+  id          String        @id @default(cuid())
+  date        DateTime      @db.Date
+  type        LogType
+  entityType  LogEntityType
+  entityId    String
+  description String        @db.Text
+  createdAt   DateTime      @default(now())
+
+  @@index([date])
+  @@index([entityType, entityId])
+}

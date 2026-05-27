@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test:*)",
+      "Bash(npm run lint:*)",
+      "Bash(npx tsc:*)",
+      "Bash(pytest:*)",
+      "Bash(cargo test:*)",
+      "Bash(git diff:*)",
+      "Bash(git status:*)",
+      "Bash(cat:*)",
+      "Bash(mkdir:*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)"
+    ]
+  },
+  "agentModelAllocation": {
+    "planner": "deepseek-v4-flash",
+    "builder": "deepseek-v4-flash",
+    "evaluator": "deepseek-v4-flash",
+    "mod-builder": "deepseek-v4-flash"
+  }
+}
